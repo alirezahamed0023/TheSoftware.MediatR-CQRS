@@ -1,0 +1,102 @@
+﻿@section Styles {
+    <link href="~/css/adminPanel.css" rel="stylesheet" asp-append-version="true" />
+}
+@model OrdersInfoDto
+
+<partial name="_HeaderAdmin" />
+
+
+<main class="bg-light h-100">
+    <!-- Orders -->
+    <section>
+        <div class="container-md">
+            <div class="row">
+
+                <div class="col-12">
+                    <h1>لیست سفارشات</h1>
+                    <hr class="border-5 border-secondary">
+                </div>
+
+@*                 <div class="col-12 mb-3">
+                    <div class="row justify-content-between">
+                        <div class="col-md-5">
+                            <form action="" class="d-flex">
+                                <input type="search" placeholder="نام ، شهر ، موبایل ، توضیحات ، تاریخ" class="form-control">
+                                <button type="submit" class="btn btn-dark ms-3"><i class="fa-solid fa-magnifying-glass"></i></button>
+                            </form>
+                        </div>
+                        <div class="col-md-5 d-flex align-items-center mt-5 mt-md-0">
+                            <p class="mb-0 me-4">رسیدگی شده</p>
+                            <form action="">
+                                <div class="toggle-container">
+                                    <input class="toggle-input" type="checkbox">
+                                    <div class="toggle-handle-wrapper">
+                                        <div class="toggle-handle">
+                                            <div class="toggle-handle-knob"></div>
+                                            <div class="toggle-handle-bar-wrapper">
+                                                <div class="toggle-handle-bar"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="toggle-base">
+                                        <div class="toggle-base-inside"></div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div> *@
+
+                <div class="col-12">
+
+                    <div class="table-responsive table-container">
+                        <table class="table table-sm table-striped table-dark table-bordered border-primary table-hover shadow-sm" style="overflow: scroll;">
+                            <thead class="text-center">
+                                <tr class="table-secondary">
+                                    <th class="fw-bold">#</th>
+                                    <th>شماره موبایل</th>
+                                    <th>تعداد کل کالا ها</th>
+                                    <th>مبلغ کل</th>
+                                    <th>تاریخ</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-center align-middle" style="cursor: pointer;">
+                                @if(Model.OrderInfoDtos != null){
+                                    @foreach (var item in Model.OrderInfoDtos)
+                                    {
+                                        <tr>
+                                            <td class="fw-bold">1</td>
+                                            <td><a href="tel:@item.PhoneNumber" class="text-decoration-none text-info">@item.PhoneNumber</a></td>
+                                            <td>@item.NumberOfItem</td>
+                                            <td style="max-width: 250px;">
+                                                <div class="overflow-auto" style="max-height: 70px;">
+                                                    @item.TotalAmount.ToString("N0")
+                                                </div>
+                                            </td>
+                                            <td>@item.DateTime</td>
+                                        </tr>
+                                    }
+                                }     
+                                else{
+                                    <tr>
+                                        <td class="fw-bold">1</td>
+                                        <td><a href="tel:" class="text-decoration-none text-info">سفارشی یافت نشد</a></td>
+                                        <td></td>
+                                        <td style="max-width: 250px;">
+                                            <div class="overflow-auto" style="max-height: 70px;">
+                                                
+                                            </div>
+                                        </td>
+                                        <td></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End Orders -->
+</main>
